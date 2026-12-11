@@ -11,6 +11,10 @@
           <span>{{ latest.Art }}</span>
           <span aria-hidden="true">·</span>
           <strong>{{ rating(latest.Bewertung) }} Punkte</strong>
+          <ng-container *ngIf="latest.created_at">
+            <span aria-hidden="true">·</span>
+            <time [attr.datetime]="latest.created_at">{{ latest.created_at | date:'dd.MM.yyyy':'UTC' }}</time>
+          </ng-container>
         </p>
       </ng-container>
       <ng-template #noLatest>

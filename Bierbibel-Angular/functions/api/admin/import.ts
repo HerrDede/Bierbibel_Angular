@@ -41,9 +41,10 @@ export async function onRequestPost({ request, env }: PagesContext): Promise<Res
 
   try {
     const result = await env.Bierliste.prepare(
-      `INSERT INTO "Bierliste" ("Brauerei", "Biername", "Sorte", "Bewertung", "marked")
+            `INSERT INTO "Bierliste" ("Brauerei", "Biername", "Sorte", "Bewertung", "marked", "created_at")
        SELECT json_extract(value, '$.Brauerei'), json_extract(value, '$.Biername'),
-              json_extract(value, '$.Sorte'), json_extract(value, '$.Bewertung'), 0
+              json_extract(value, '$.Sorte'), json_extract(value, '$.Bewertung'), 0,
+              strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
        FROM json_each(?)
        WHERE NOT EXISTS (SELECT 1 FROM "Bierliste")`
     ).bind(JSON.stringify(rows)).run();

@@ -12,7 +12,7 @@ import {
 export async function onRequestGet({ env }: PagesContext): Promise<Response> {
   try {
     const { results } = await env.Bierliste.prepare(
-      'SELECT rowid AS id, "Brauerei", "Biername" AS "BierName", "Sorte" AS "Art", "Bewertung", "Adresse", "marked" FROM "Bierliste" ORDER BY rowid'
+      'SELECT rowid AS id, "Brauerei", "Biername" AS "BierName", "Sorte" AS "Art", "Bewertung", "Adresse", "marked", "created_at" FROM "Bierliste" ORDER BY rowid'
     ).all();
     return jsonResponse(results);
   } catch (error: unknown) {
@@ -103,7 +103,7 @@ export async function onRequestPost({ request, env }: PagesContext): Promise<Res
 
   try {
     await env.Bierliste.prepare(
-      'INSERT INTO "Bierliste" ("Brauerei", "Biername", "Sorte", "Bewertung", "Adresse", "marked") VALUES (?, ?, ?, ?, ?, 0)'
+      'INSERT INTO "Bierliste" ("Brauerei", "Biername", "Sorte", "Bewertung", "Adresse", "marked", "created_at") VALUES (?, ?, ?, ?, ?, 0, strftime(\'%Y-%m-%dT%H:%M:%SZ\', \'now\'))'
     ).bind(
       beer.Brauerei.trim(),
       beer.BierName.trim(),

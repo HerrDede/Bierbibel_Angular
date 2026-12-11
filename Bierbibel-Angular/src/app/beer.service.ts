@@ -9,6 +9,7 @@ export interface BeerEntry {
   Bewertung: string | number;
   Adresse?: string | null;
   marked?: boolean;
+  created_at?: string | null;
 }
 
 export interface IndexedBeer extends BeerEntry {
